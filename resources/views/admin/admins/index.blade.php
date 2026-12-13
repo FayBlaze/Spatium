@@ -1,0 +1,46 @@
+@extends('layouts.admin')
+
+@section('title', 'Manajemen Admin')
+@section('header', 'Manajemen Admin')
+
+@section('content')
+<div class="flex justify-end">
+    <a href="{{ route('admin.admins.create') }}" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800">+ Tambah Admin</a>
+</div>
+
+<div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+    <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-left text-xs uppercase text-slate-500">
+            <tr>
+                <th class="px-4 py-3">Nama</th>
+                <th class="px-4 py-3">Email</th>
+                <th class="px-4 py-3">Peran</th>
+                <th class="px-4 py-3">Gedung</th>
+                <th class="px-4 py-3 text-right">Aksi</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+            @foreach($admins as $item)
+                <tr>
+                    <td class="px-4 py-3 font-medium text-slate-900">{{ $item->nama }}</td>
+                    <td class="px-4 py-3">{{ $item->email }}</td>
+                    <td class="px-4 py-3">{{ $item->peran->label() }}</td>
+                    <td class="px-4 py-3">{{ $item->building?->nama ?? 'Semua Gedung' }}</td>
+                    <td class="px-4 py-3 text-right space-x-2">
+                        <a href="{{ route('admin.admins.edit', $item) }}" class="text-indigo-600 hover:underline">Edit</a>
+                        @if(auth('admin')->id() !== $item->id)
+                            <form method="POST" action="{{ route('admin.admins.destroy', $item) }}" class="inline" onsubmit="return confirm('Hapus akun admin ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-rose-600 hover:underline">Hapus</button>
+                            </form>
+                        @endif
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+</div>
+
+<div>{{ $admins->links() }}</div>
+@endsection
