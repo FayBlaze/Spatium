@@ -9,15 +9,15 @@
 </div>
 
 <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
-    <table class="min-w-full text-sm">
-        <thead class="bg-slate-50 border-b border-slate-200 text-left text-xs uppercase text-slate-500">
+    <table aria-label="Daftar gedung" class="sp-list min-w-full text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-left text-xs text-slate-600">
             <tr>
-                <th class="px-4 py-3">Kode</th>
-                <th class="px-4 py-3">Nama Gedung</th>
-                <th class="px-4 py-3">Alamat</th>
-                <th class="px-4 py-3">Ruangan</th>
-                <th class="px-4 py-3">Admin</th>
-                <th class="px-4 py-3 text-right">Aksi</th>
+                <th scope="col" class="px-4 py-3">Kode</th>
+                <th scope="col" class="px-4 py-3">Nama Gedung</th>
+                <th scope="col" class="px-4 py-3">Alamat</th>
+                <th scope="col" class="px-4 py-3">Ruangan</th>
+                <th scope="col" class="px-4 py-3">Admin</th>
+                <th scope="col" class="px-4 py-3 text-right">Aksi</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
@@ -29,11 +29,11 @@
                     <td class="px-4 py-3">{{ $building->rooms_count }}</td>
                     <td class="px-4 py-3">{{ $building->admins_count }}</td>
                     <td class="px-4 py-3 text-right space-x-2">
-                        <a href="{{ route('admin.buildings.edit', $building) }}" class="text-indigo-600 hover:underline"><x-icon name="edit" /> Edit</a>
+                        <a href="{{ route('admin.buildings.edit', $building) }}" class="sp-list-action"><x-icon name="edit" /> Ubah</a>
                         <form method="POST" action="{{ route('admin.buildings.destroy', $building) }}" class="inline" onsubmit="return confirm('Hapus gedung ini?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-rose-600 hover:underline"><x-icon name="delete" /> Hapus</button>
+                            <button type="submit" class="sp-list-action sp-remove"><x-icon name="delete" /> Hapus</button>
                         </form>
                     </td>
                 </tr>

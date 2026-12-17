@@ -15,10 +15,10 @@
 .sp-add {
     position:fixed; bottom:calc(1.5rem + env(safe-area-inset-bottom)); right:1.5rem;
     z-index:20; display:flex; align-items:center; justify-content:center;
-    width:3.5rem; height:3.5rem; border-radius:50%; background:#4338ca; color:white;
-    box-shadow:0 6px 18px #312e8140;
+    width:3.5rem; height:3.5rem; border-radius:50%; background:#0f172a; color:white;
+    box-shadow:0 6px 18px #0f172a40;
 }
-.sp-add:hover { background:#3730a3; }
+.sp-add:hover { background:#1e293b; }
 .sp-add svg { width:26px; height:26px; margin:0; }
 main:has(.sp-add) { padding-bottom:7rem; }
 .sp-filters { display:flex; flex-wrap:wrap; width:100%; align-items:center; gap:.625rem; }
@@ -113,3 +113,68 @@ body.sidebar-open { overflow: hidden; }
 
 .sp-add.dashboard-add { background: #0f172a; }
 .sp-add.dashboard-add:hover { background: #1e293b; }
+
+/* Formulir dan daftar pada halaman manajemen */
+.sp-editor div { min-width: 0; }
+.sp-editor label[for] { margin-bottom: .45rem; }
+.sp-editor label[for]:has(+ :required)::after,
+.sp-editor label[for]:has(+ div > :required)::after {
+    content: " *";
+    color: #be123c;
+}
+.sp-editor :is(input:not([type=checkbox]), select, textarea) {
+    min-height: 2.75rem;
+    min-width: 0;
+    border-radius: .5rem;
+}
+.sp-editor :is(input, select, textarea)[aria-invalid=true] {
+    border-color: #be123c;
+    background-color: #fff7f8;
+}
+.sp-editor input[type=checkbox], .sp-filters input[type=checkbox] {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #0f172a;
+}
+.sp-editor .sp-actions > *, .sp-filters :is(button, .sp-reset), .sp-list-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 2.75rem;
+    white-space: nowrap;
+    border-radius: .5rem;
+    font-size: .875rem;
+    font-weight: 500;
+}
+.sp-actions button, .sp-filters button { background: #0f172a; }
+.sp-actions button:hover, .sp-filters button:hover { background: #1e293b; }
+.sp-filters { flex-wrap: wrap; }
+.sp-filters > :is(input, select) { min-height: 2.75rem; }
+.sp-filters .sp-reset {
+    padding: 0 1rem;
+    border: 1px solid #cbd5e1;
+    background: white;
+}
+.sp-actions a:hover, .sp-filters .sp-reset:hover { background: #f8fafc; }
+.sp-list th { white-space: nowrap; }
+.sp-list td { vertical-align: middle; }
+.sp-list tbody tr:hover { background: #f8fafc; }
+.sp-list td:has(.sp-list-action) { white-space: nowrap; }
+.sp-list-action {
+    min-height: 2.25rem;
+    padding: .375rem .625rem;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    background: white;
+}
+.sp-list-action:hover { background: #e2e8f0; }
+.sp-list-action.sp-remove { border-color: #fecdd3; color: #be123c; }
+.sp-list-action.sp-remove:hover { background: #fff1f2; }
+
+@media (max-width: 40rem) {
+    #admin-content main:has(.sp-editor, .sp-list) { padding-inline: 1rem; }
+    .sp-filters > :is(input, select, label) { flex-basis: 100%; width: 100%; }
+    .sp-filters :is(button, .sp-reset), .sp-actions > * { flex: 1 1 auto; }
+    .sp-editor :is(input, select, textarea), .sp-filters :is(input, select) { font-size: 1rem; }
+    .sp-list-action { min-height: 2.75rem; }
+}

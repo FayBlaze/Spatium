@@ -25,7 +25,7 @@
                     <x-icon name="room" /> <span class="sidebar-label">Manajemen Ruangan</span>
                 </a>
                 <a href="{{ route('admin.patrons.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.patrons.*') ? 'bg-slate-800 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800/60' }}">
-                    <x-icon name="people" /> <span class="sidebar-label">Manajemen Patron</span>
+                    <x-icon name="people" /> <span class="sidebar-label">Manajemen Peminjam</span>
                 </a>
                 <a href="{{ route('admin.borrowings.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.borrowings.*') ? 'bg-slate-800 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800/60' }}">
                     <x-icon name="calendar" /> <span class="sidebar-label">Peminjaman</span>
