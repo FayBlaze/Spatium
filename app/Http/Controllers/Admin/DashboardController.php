@@ -4,46 +4,78 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\StatusRuangan;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
+use App\Models\Admin;
+use App\Models\Room;
+use App\Models\Patron;
+use App\Models\Borrowing;
+use App\Models\BorrowingDetail;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
-class AuthController extends Controller
+class DashboardController extends Controller
 {
-    public function showLoginForm(): View
+    public function index(Request $request): View
     {
-        return view('admin.auth.login');
-    }
+        /** @var Admin $admin */
+        $admin = $request->user('admin');
 
-    public function login(Request $request): RedirectResponse
-    {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required', 'string'],
-        ]);
+        $rooms = Room::query()->forAdmin($admin);
 
-        $remember = $request->boolean('remember');
+        $borrowings = Borrowing::query()->forAdmin($admin);
 
-        if (! Auth::guard('admin')->attempt($credentials, $remember)) {
-            return back()
-                ->withErrors(['email' => 'Email atau password tidak sesuai.'])
-                ->onlyInput('email');
-        }
+        $details = BorrowingDetail::query()
+            ->active()
+            ->whereHas('room', fn ($query) => $query->forAdmin($admin));
 
-        $request->session()->regenerate();
+        $upcomingDetails = (clone $details)
+            ->where(function ($query) {
+                $query
+                    ->whereDate('tanggal_selesai', '>=', today())
+                    ->orWhereDate('tanggal', '>', today())
+                    ->orWhere(function ($query) {
+                        $query->whereDate('tanggal', today())
+                            ->where('jam_selesai', '>', now()->format('H:i:s'));
+                    });
+            });
 
-        return redirect()->intended(route('admin.dashboard'));
-    }
+        $stats = [
+            'total_rooms' => (clone $rooms)->count(),
 
-    public function logout(Request $request): RedirectResponse
-    {
-        Auth::guard('admin')->logout();
+            'maintenance_rooms' => (clone $rooms)
+                ->where('status', StatusRuangan::MAINTENANCE)
+                ->count(),
 
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+            'total_patrons' => Patron::query()->count(),
 
-        return redirect()->route('admin.login');
+            'active_borrowings' => (clone $upcomingDetails)
+                ->where('validasi', true)
+                ->distinct()
+                ->count('borrowings_id'),
+
+            'pending_validations' => (clone $upcomingDetails)
+                ->where('validasi', false)
+                ->count(),
+        ];
+
+        $pendingValidations = (clone $upcomingDetails)
+            ->where('validasi', false)
+            ->with(['borrowing.patron', 'room.building'])
+            ->latest()
+            ->limit(10)
+            ->get();
+
+        $recentBorrowings = (clone $borrowings)
+            ->with(['patron', 'details.room.building'])
+            ->latest()
+            ->limit(10)
+            ->get();
+
+        return view('admin.dashboard', compact(
+            'stats',
+            'pendingValidations',
+            'recentBorrowings'
+        ));
     }
 }
