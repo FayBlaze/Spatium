@@ -69,6 +69,10 @@ class BuildingController extends Controller
             return back()->with('error', 'Gedung tidak dapat dihapus karena masih memiliki ruangan.');
         }
 
+        if ($building->admins()->exists()) {
+            return back()->with('error', 'Pindahkan admin ke gedung lain sebelum menghapus gedung.');
+        }
+
         $building->delete();
 
         return redirect()

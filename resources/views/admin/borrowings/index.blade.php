@@ -58,6 +58,8 @@
                     <td class="px-4 py-3">
                         @if($borrowing->trashed())
                             <span class="px-2 py-0.5 rounded-full text-xs bg-slate-200 text-slate-700">Dibatalkan</span>
+                        @elseif($borrowing->hasEnded())
+                            <span class="text-xs text-slate-600">{{ $borrowing->hasPendingValidation() ? 'Kedaluwarsa' : 'Selesai' }}</span>
                         @elseif($borrowing->hasPendingValidation())
                             <span class="px-2 py-0.5 rounded-full text-xs bg-amber-100 text-amber-800">Perlu Validasi</span>
                         @else

@@ -55,11 +55,22 @@ class Borrowing extends Model
             return $query;
         }
 
-        return $query->whereHas('details', function (Builder $detailQuery) use ($admin): void {
-            $detailQuery->withTrashed()->whereHas('room', function (Builder $roomQuery) use ($admin): void {
-                $roomQuery->withTrashed()->where('buildings_id', $admin->buildings_id);
-            });
-        });
+        // A booking with rooms from multiple buildings requires a super admin.
+        return $query->whereDoesntHave('details', fn (Builder $q) => $q->withTrashed()
+            ->whereHas('room', fn (Builder $r) => $r->where('buildings_id', '!=', $admin->buildings_id)))
+            ->whereHas('details', fn (Builder $q) => $q->withTrashed()
+                ->whereHas('room', fn (Builder $r) => $r->where('buildings_id', $admin->buildings_id)));
+    }
+
+    public function canCancel(): bool
+    {
+        return ! $this->trashed() && $this->details->isNotEmpty()
+            && $this->details->every(fn (BorrowingDetail $detail) => ! $detail->hasEnded());
+    }
+
+    public function hasEnded(): bool
+    {
+        return $this->details->every(fn (BorrowingDetail $detail) => $detail->hasEnded());
     }
 
     public function hasPendingValidation(): bool

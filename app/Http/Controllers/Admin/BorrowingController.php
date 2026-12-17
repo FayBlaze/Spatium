@@ -42,9 +42,12 @@ class BorrowingController extends Controller
             ])
             ->forAdmin($admin)
             ->when($request->filled('jenis'), fn ($q) => $q->where('jenis', $request->string('jenis')->toString()))
-            ->when($request->filled('validasi'), function ($q) use ($request): void {
+            ->when($request->filled('validasi'), function ($q) use ($request, $showTrashed): void {
                 $isValidated = $request->string('validasi')->toString() === '1';
-                $q->whereHas('details', fn ($dq) => $dq->where('validasi', $isValidated));
+                $q->whereHas('details', fn ($dq) => $dq
+                    ->when($showTrashed && $isValidated, fn ($rows) => $rows->withTrashed())
+                    ->when(! $isValidated, fn ($rows) => $rows->upcoming())
+                    ->where('validasi', $isValidated));
             })
             ->when($request->filled('search'), function ($q) use ($request): void {
                 $search = $request->string('search')->trim()->toString();
@@ -141,7 +144,11 @@ class BorrowingController extends Controller
             return back()->with('error', 'Peminjaman yang sudah dibatalkan tidak dapat divalidasi.');
         }
 
-        $this->borrowingService->validateDetail($detail);
+        try {
+            $this->borrowingService->validateDetail($detail);
+        } catch (BookingConflictException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return redirect()
             ->route('admin.borrowings.show', $borrowing)
@@ -152,7 +159,11 @@ class BorrowingController extends Controller
     {
         $this->authorize('delete', $borrowing);
 
-        $this->borrowingService->cancel($borrowing);
+        try {
+            $this->borrowingService->cancel($borrowing);
+        } catch (BookingConflictException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return redirect()
             ->route('admin.borrowings.index')

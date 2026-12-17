@@ -110,6 +110,17 @@ class RoomController extends Controller
 
         $data = $request->validated();
 
+        if ($room->borrowingDetails()->withTrashed()->exists()
+            && ((int) $data['buildings_id'] !== (int) $room->buildings_id
+                || $data['jenis'] !== $room->jenis->value)) {
+            return back()->withInput()->with('error', 'Gedung dan jenis ruangan dengan riwayat peminjaman tidak dapat diubah.');
+        }
+
+        if ($data['status'] === StatusRuangan::MAINTENANCE->value
+            && $room->borrowingDetails()->upcoming()->exists()) {
+            return back()->withInput()->with('error', 'Selesaikan atau batalkan jadwal sebelum mengaktifkan maintenance.');
+        }
+
         if ($request->hasFile('foto')) {
             if ($room->foto && Storage::disk('public')->exists($room->foto)) {
                 Storage::disk('public')->delete($room->foto);
@@ -130,7 +141,7 @@ class RoomController extends Controller
     {
         $this->authorize('delete', $room);
 
-        $hasActiveBorrowings = $room->borrowingDetails()->active()->exists();
+        $hasActiveBorrowings = $room->borrowingDetails()->upcoming()->exists();
         if ($hasActiveBorrowings) {
             return back()->with('error', 'Ruangan tidak dapat dihapus karena masih memiliki peminjaman aktif.');
         }

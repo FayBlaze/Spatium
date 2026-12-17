@@ -53,18 +53,18 @@
     <div id="form-aula" class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-lg bg-slate-50 border border-slate-200">
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal Mulai</label>
-            <input type="date" name="tanggal_mulai" value="{{ old('tanggal_mulai') }}" class="w-full rounded-lg border-slate-300 text-sm aula-input">
+            <input type="date" min="{{ today()->toDateString() }}" name="tanggal_mulai" value="{{ old('tanggal_mulai') }}" class="w-full rounded-lg border-slate-300 text-sm aula-input">
         </div>
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal Selesai</label>
-            <input type="date" name="tanggal_selesai" value="{{ old('tanggal_selesai') }}" class="w-full rounded-lg border-slate-300 text-sm aula-input">
+            <input type="date" min="{{ today()->toDateString() }}" name="tanggal_selesai" value="{{ old('tanggal_selesai') }}" class="w-full rounded-lg border-slate-300 text-sm aula-input">
         </div>
     </div>
 
     <div id="form-kelas" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-lg bg-slate-50 border border-slate-200">
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal</label>
-            <input type="date" name="tanggal" value="{{ old('tanggal') }}" class="w-full rounded-lg border-slate-300 text-sm kelas-input">
+            <input type="date" min="{{ today()->toDateString() }}" name="tanggal" value="{{ old('tanggal') }}" class="w-full rounded-lg border-slate-300 text-sm kelas-input">
         </div>
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Jam Mulai</label>

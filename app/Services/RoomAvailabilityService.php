@@ -108,6 +108,9 @@ class RoomAvailabilityService
 
         $targetMoment = $date ? Carbon::parse($date) : now();
         $targetDate = $targetMoment->toDateString();
+        if (is_string($date) && strlen($date) === 10 && $targetMoment->isToday()) {
+            $targetMoment = now();
+        }
 
         if ($room->jenis === JenisRuangan::AULA) {
             $inUse = $this->hasAulaConflict($room, $targetDate, $targetDate);
@@ -151,19 +154,10 @@ class RoomAvailabilityService
      */
     public function getUpcomingBookings(Room $room, ?CarbonInterface $from = null): Collection
     {
-        $fromDate = ($from ?? now())->toDateString();
-
         return BorrowingDetail::query()
-            ->active()
-            ->with(['borrowing.patron'])
+            ->upcoming($from)
+            ->with('borrowing')
             ->where('rooms_id', $room->id)
-            ->where(function ($query) use ($room, $fromDate): void {
-                if ($room->jenis === JenisRuangan::AULA) {
-                    $query->whereDate('tanggal_selesai', '>=', $fromDate);
-                } else {
-                    $query->whereDate('tanggal', '>=', $fromDate);
-                }
-            })
             ->orderByRaw('COALESCE(tanggal_mulai, tanggal) ASC')
             ->orderBy('jam_mulai')
             ->get();
