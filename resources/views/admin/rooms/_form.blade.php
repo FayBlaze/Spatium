@@ -48,13 +48,26 @@
         @error('status')<p id="field-status-error" class="mt-1 text-sm text-rose-700">{{ $message }}</p>@enderror
     </div>
 
-    <div>
-        <label for="field-foto" class="block text-sm font-medium text-slate-700 mb-1">Foto Ruangan (JPG/PNG/WEBP, maks 2MB)</label>
-        <input type="file" id="field-foto" @error('foto') aria-invalid="true" aria-describedby="field-foto-error" @enderror name="foto" accept="image/*" class="w-full text-sm text-slate-600">
-        @error('foto')<p id="field-foto-error" class="mt-1 text-sm text-rose-700">{{ $message }}</p>@enderror
-        @if($isEdit && $room->foto_url)
-            <img src="{{ $room->foto_url }}" alt="{{ $room->nama }}" class="mt-2 h-20 rounded border object-cover">
-        @endif
+    <div data-room-photo>
+        <label for="field-foto" class="block text-sm font-medium text-slate-700">Foto ruangan</label>
+        <div data-drop class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3">
+            <img data-preview @if($isEdit && $room->foto_url) src="{{ $room->foto_url }}" @else hidden @endif
+                 class="mb-3 h-36 w-full rounded-lg bg-slate-100 object-contain" alt="Pratinjau foto ruangan">
+            <p id="photo-hint" class="mb-2 text-xs text-slate-600">Pilih atau seret foto ke sini. JPG, PNG, atau WebP hingga 2 MB.</p>
+            <input id="field-foto" type="file" name="foto" accept="image/jpeg,image/png,image/webp"
+                   aria-describedby="photo-hint photo-feedback @error('foto')field-foto-error @enderror"
+                   @error('foto') aria-invalid="true" @enderror
+                   class="w-full text-sm file:mr-2 file:cursor-pointer file:font-semibold file:text-slate-900">
+            <p id="photo-feedback" role="status" class="mt-1 text-xs text-rose-700"></p>
+            @error('foto')<p id="field-foto-error" class="text-sm text-rose-700">{{ $message }}</p>@enderror
+            <button type="button" data-clear hidden class="mt-2 text-sm font-medium underline">Batalkan pilihan</button>
+            @if($isEdit && $room->foto_url)
+                <label class="mt-2 flex items-center gap-2 text-sm text-rose-800">
+                    <input type="checkbox" name="hapus_foto" value="1">
+                    Hapus foto saat disimpan
+                </label>
+            @endif
+        </div>
     </div>
 </div>
 

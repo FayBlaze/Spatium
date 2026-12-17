@@ -64,7 +64,8 @@ class StoreRoomRequest extends FormRequest
             'videotron' => ['required', 'boolean'],
             'perlu_validasi' => ['required', 'boolean'],
             'status' => ['required', Rule::enum(StatusRuangan::class)],
-            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'hapus_foto' => ['sometimes', 'boolean'],
+            'foto' => ['prohibited_if:hapus_foto,1', 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 
@@ -75,6 +76,7 @@ class StoreRoomRequest extends FormRequest
     {
         return [
             'buildings_id.required' => 'Gedung wajib dipilih.',
+            'foto.prohibited_if' => 'Pilih foto pengganti atau hapus foto lama, lalu simpan kembali.',
             'foto.image' => 'File foto harus berupa gambar yang valid.',
             'foto.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
             'foto.max' => 'Ukuran foto maksimal 2 MB.',

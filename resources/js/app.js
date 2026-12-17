@@ -136,3 +136,64 @@ document.querySelectorAll('[data-password-toggle]').forEach(button => {
     field.form?.addEventListener('submit', () => showPassword(false));
     window.addEventListener('pagehide', () => showPassword(false));
 });
+
+document.querySelectorAll('[data-room-photo]').forEach(panel => {
+    const input = panel.querySelector('#field-foto');
+    const drop = panel.querySelector('[data-drop]');
+    const image = panel.querySelector('[data-preview]');
+    const clear = panel.querySelector('[data-clear]');
+    const remove = panel.querySelector('[name="hapus_foto"]');
+    const feedback = panel.querySelector('#photo-feedback');
+    const original = image.getAttribute('src');
+    let preview;
+
+    function renderPhoto() {
+        if (preview) URL.revokeObjectURL(preview);
+        preview = null;
+        const file = input.files[0];
+        const invalid = file && (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)
+            || file.size > 2 * 1024 * 1024 || !file.size);
+        const message = invalid ? 'Pilih JPG, PNG, atau WebP yang valid hingga 2 MB.' : '';
+        input.setCustomValidity(message);
+        feedback.textContent = message;
+        if (file && !invalid) preview = URL.createObjectURL(file);
+        const source = remove?.checked ? null : (preview || original);
+        image.hidden = !source;
+        if (source) image.src = source;
+        else image.removeAttribute('src');
+        clear.hidden = !file;
+    }
+    function selectPhoto() {
+        if (remove) remove.checked = false;
+        renderPhoto();
+    }
+    input.addEventListener('change', selectPhoto);
+    clear.addEventListener('click', () => {
+        input.value = '';
+        selectPhoto();
+        input.focus();
+    });
+    remove?.addEventListener('change', () => {
+        input.value = '';
+        renderPhoto();
+    });
+    drop.addEventListener('dragover', event => {
+        event.preventDefault();
+        drop.classList.add('ring-2', 'ring-blue-500');
+    });
+    function resetDrop() {
+        drop.classList.remove('ring-2', 'ring-blue-500');
+    }
+    drop.addEventListener('dragleave', resetDrop);
+    drop.addEventListener('drop', event => {
+        event.preventDefault();
+        resetDrop();
+        if (event.dataTransfer.files.length !== 1) {
+            feedback.textContent = 'Seret satu foto saja. Pilihan sebelumnya tetap berlaku.';
+            return;
+        }
+        input.files = event.dataTransfer.files;
+        selectPhoto();
+    });
+    renderPhoto();
+});
