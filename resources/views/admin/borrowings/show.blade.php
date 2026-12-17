@@ -39,7 +39,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
             <div>
-                <h3 class="text-xs uppercase font-semibold text-slate-500 mb-2">Informasi Patron</h3>
+                <h3 class="text-xs uppercase font-semibold text-slate-500 mb-2">Informasi Peminjam</h3>
                 <dl class="space-y-1">
                     <div><span class="text-slate-500">NIM / UID:</span> <span class="font-medium">{{ $borrowing->patron->uid }}</span></div>
                     <div><span class="text-slate-500">Nama:</span> <span class="font-medium">{{ $borrowing->patron->nama }}</span></div>

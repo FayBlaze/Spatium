@@ -15,10 +15,10 @@
 .sp-add {
     position:fixed; bottom:calc(1.5rem + env(safe-area-inset-bottom)); right:1.5rem;
     z-index:20; display:flex; align-items:center; justify-content:center;
-    width:3.5rem; height:3.5rem; border-radius:50%; background:#4338ca; color:white;
-    box-shadow:0 6px 18px #312e8140;
+    width:3.5rem; height:3.5rem; border-radius:50%; background:#0f172a; color:white;
+    box-shadow:0 6px 18px #0f172a40;
 }
-.sp-add:hover { background:#3730a3; }
+.sp-add:hover { background:#1e293b; }
 .sp-add svg { width:26px; height:26px; margin:0; }
 main:has(.sp-add) { padding-bottom:7rem; }
 .sp-filters { display:flex; flex-wrap:wrap; width:100%; align-items:center; gap:.625rem; }
@@ -27,7 +27,6 @@ main:has(.sp-add) { padding-bottom:7rem; }
 .sp-filters button { white-space:nowrap; min-height:42px; }
 @media(min-width: 1152px) { .sp-filters { flex-wrap:nowrap; } }
 @media(max-width:767px) {
-    #admin-sidebar.is-open { display:flex; position:fixed; inset:4rem auto 0 0; z-index:40; overflow:auto; box-shadow:4px 12px 24px #0f172a35; }
     .sp-add { right:1rem; }
 }
 form :is(input:not([type=checkbox],[type=radio],[type=hidden]), select, textarea) {
@@ -38,3 +37,144 @@ form :is(input,select,textarea):focus-visible, a:focus-visible, button:focus-vis
 }
 button { cursor:pointer; }
 button:disabled { opacity:.7; cursor:wait; }
+
+.catalog-filters {
+    display: grid;
+    align-items: end;
+    gap: .875rem;
+    grid-template-columns: minmax(0, 1fr);
+}
+.catalog-filters :is(input, select, button, a) {
+    min-width: 0;
+    height: 2.75rem;
+    white-space: nowrap;
+}
+@media (min-width: 40rem) {
+    .catalog-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 48rem) {
+    .catalog-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 72rem) {
+    .catalog-filters { grid-template-columns: 1.15fr 1fr 1.1fr 1fr 1fr auto; }
+    .catalog-filters > div { min-width: 0; }
+}
+
+#admin-sidebar {
+    display: none;
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 40;
+    width: min(16rem, 90vw);
+    height: 100vh;
+    height: 100dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+#admin-sidebar.is-open { display: flex; }
+body.sidebar-open { overflow: hidden; }
+#admin-sidebar .sp-icon, #sidebar-toggle .sp-icon { margin: 0; flex: none; }
+#admin-sidebar nav a { gap: .75rem; min-height: 2.75rem; }
+#admin-sidebar :focus-visible { outline: 2px solid white; outline-offset: 2px; }
+#sidebar-tip { transform: translateY(-50%); pointer-events: none; }
+
+@media (min-width: 48rem) {
+    #admin-sidebar {
+        display: flex;
+        position: sticky;
+        align-self: flex-start;
+        z-index: 20;
+        overflow-x: hidden;
+        width: 16rem;
+    }
+    #admin-sidebar :is(a, button) { white-space: nowrap; }
+    #admin-sidebar.is-compact { width: 5rem; }
+    #admin-sidebar.is-compact :is(a, button) { justify-content: center; }
+    #admin-sidebar.is-compact > div:first-child { justify-content: center; }
+    #admin-sidebar.is-compact .sidebar-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    #admin-sidebar.is-compact .sidebar-group {
+        margin: .75rem 0;
+        border-top: 1px solid #334155;
+        padding: 0;
+        font-size: 0;
+        line-height: 0;
+    }
+    #admin-sidebar.is-compact form { margin: 0; }
+}
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+    #admin-sidebar { transition: width .18s ease; }
+}
+
+.sp-add.dashboard-add { background: #0f172a; }
+.sp-add.dashboard-add:hover { background: #1e293b; }
+
+/* Formulir dan daftar pada halaman manajemen */
+.sp-editor div { min-width: 0; }
+.sp-editor label[for] { margin-bottom: .45rem; }
+.sp-editor label[for]:has(+ :required)::after,
+.sp-editor label[for]:has(+ div > :required)::after {
+    content: " *";
+    color: #be123c;
+}
+.sp-editor :is(input:not([type=checkbox]), select, textarea) {
+    min-height: 2.75rem;
+    min-width: 0;
+    border-radius: .5rem;
+}
+.sp-editor :is(input, select, textarea)[aria-invalid=true] {
+    border-color: #be123c;
+    background-color: #fff7f8;
+}
+.sp-editor input[type=checkbox], .sp-filters input[type=checkbox] {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #0f172a;
+}
+.sp-editor .sp-actions > *, .sp-filters :is(button, .sp-reset), .sp-list-action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 2.75rem;
+    white-space: nowrap;
+    border-radius: .5rem;
+    font-size: .875rem;
+    font-weight: 500;
+}
+.sp-actions button, .sp-filters button { background: #0f172a; }
+.sp-actions button:hover, .sp-filters button:hover { background: #1e293b; }
+.sp-filters { flex-wrap: wrap; }
+.sp-filters > :is(input, select) { min-height: 2.75rem; }
+.sp-filters .sp-reset {
+    padding: 0 1rem;
+    border: 1px solid #cbd5e1;
+    background: white;
+}
+.sp-actions a:hover, .sp-filters .sp-reset:hover { background: #f8fafc; }
+.sp-list th { white-space: nowrap; }
+.sp-list td { vertical-align: middle; }
+.sp-list tbody tr:hover { background: #f8fafc; }
+.sp-list td:has(.sp-list-action) { white-space: nowrap; }
+.sp-list-action {
+    min-height: 2.25rem;
+    padding: .375rem .625rem;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    background: white;
+}
+.sp-list-action:hover { background: #e2e8f0; }
+.sp-list-action.sp-remove { border-color: #fecdd3; color: #be123c; }
+.sp-list-action.sp-remove:hover { background: #fff1f2; }
+
+@media (max-width: 40rem) {
+    #admin-content main:has(.sp-editor, .sp-list) { padding-inline: 1rem; }
+    .sp-filters > :is(input, select, label) { flex-basis: 100%; width: 100%; }
+    .sp-filters :is(button, .sp-reset), .sp-actions > * { flex: 1 1 auto; }
+    .sp-editor :is(input, select, textarea), .sp-filters :is(input, select) { font-size: 1rem; }
+    .sp-list-action { min-height: 2.75rem; }
+}

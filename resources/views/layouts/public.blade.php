@@ -6,7 +6,7 @@
     <title>@yield('title', 'Katalog Ruangan') - Spatium</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+<body id="top" class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <a href="{{ route('public.rooms.index') }}" class="flex items-center gap-2 font-semibold text-slate-900">
@@ -24,8 +24,11 @@
         @yield('content')
     </main>
 
-    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
-        Spatium &mdash; Informasi Ketersediaan Ruangan
+    <footer class="bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+            <p>&copy; {{ now()->year }} <strong class="text-slate-900">Spatium</strong>. All rights reserved.</p>
+            <a href="#top" class="font-medium hover:underline">Kembali ke atas &uarr;</a>
+        </div>
     </footer>
 </body>
 </html>

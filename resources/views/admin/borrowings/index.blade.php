@@ -6,14 +6,14 @@
 @section('content')
 <div class="flex flex-wrap items-center justify-between gap-3">
     <form method="GET" class="sp-filters">
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Kode / patron / keperluan..." class="rounded-lg border-slate-300 text-sm">
-        <select name="jenis" class="rounded-lg border-slate-300 text-sm">
+        <input type="text" aria-label="Cari peminjaman" name="search" value="{{ request('search') }}" placeholder="Kode / peminjam / keperluan..." class="rounded-lg border-slate-300 text-sm">
+        <select aria-label="Jenis ruangan" name="jenis" class="rounded-lg border-slate-300 text-sm">
             <option value="">Semua Jenis</option>
             @foreach($jenisOptions as $jenis)
                 <option value="{{ $jenis->value }}" @selected(request('jenis') === $jenis->value)>{{ $jenis->label() }}</option>
             @endforeach
         </select>
-        <select name="validasi" class="rounded-lg border-slate-300 text-sm">
+        <select aria-label="Status validasi" name="validasi" class="rounded-lg border-slate-300 text-sm">
             <option value="">Semua Validasi</option>
             <option value="1" @selected(request('validasi') === '1')>Tervalidasi</option>
             <option value="0" @selected(request('validasi') === '0')>Menunggu Validasi</option>
@@ -22,22 +22,23 @@
             <input type="checkbox" name="show_cancelled" value="1" @checked($showTrashed) class="rounded border-slate-300">
             <span>Tampilkan Dibatalkan</span>
         </label>
-        <button type="submit" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-sm"><x-icon name="search" /> Filter</button>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-sm"><x-icon aria-label="Cari peminjaman" name="search" /> Filter</button>
+        <a href="{{ route('admin.borrowings.index') }}" class="sp-reset">Reset</a>
     </form>
 
     <a href="{{ route('admin.borrowings.create') }}" class="sp-add" aria-label="Buat Peminjaman" title="Buat Peminjaman"><x-icon name="plus" /></a>
 </div>
 
 <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
-    <table class="min-w-full text-sm">
-        <thead class="bg-slate-50 border-b border-slate-200 text-left text-xs uppercase text-slate-500">
+    <table aria-label="Daftar peminjaman" class="sp-list min-w-full text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-left text-xs text-slate-600">
             <tr>
-                <th class="px-4 py-3">Kode</th>
-                <th class="px-4 py-3">Patron</th>
-                <th class="px-4 py-3">Ruangan &amp; Jadwal</th>
-                <th class="px-4 py-3">Admin</th>
-                <th class="px-4 py-3">Status</th>
-                <th class="px-4 py-3 text-right">Aksi</th>
+                <th scope="col" class="px-4 py-3">Kode</th>
+                <th scope="col" class="px-4 py-3">Peminjam</th>
+                <th scope="col" class="px-4 py-3">Ruangan &amp; Jadwal</th>
+                <th scope="col" class="px-4 py-3">Admin</th>
+                <th scope="col" class="px-4 py-3">Status</th>
+                <th scope="col" class="px-4 py-3 text-right">Aksi</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
@@ -67,7 +68,7 @@
                         @endif
                     </td>
                     <td class="px-4 py-3 text-right">
-                        <a href="{{ route('admin.borrowings.show', $borrowing->id) }}" class="text-indigo-600 hover:underline font-medium"><x-icon name="external" /> Detail</a>
+                        <a href="{{ route('admin.borrowings.show', $borrowing->id) }}" class="sp-list-action font-medium"><x-icon name="external" /> Detail</a>
                     </td>
                 </tr>
             @empty
