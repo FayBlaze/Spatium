@@ -50,6 +50,9 @@
             @forelse($rooms as $room)
                 <tr>
                     <td class="px-4 py-3 font-medium text-slate-900">
+                        @if($room->foto_url)
+                            <img src="{{ $room->foto_url }}" alt="" loading="lazy" class="mr-2 inline-block size-12 rounded-lg object-cover">
+                        @endif
                         {{ $room->nama }}
                         @if($room->requiresValidation())
                             <span class="ml-1 px-2 py-0.5 rounded-full text-xs bg-indigo-100 text-indigo-700">Perlu Validasi</span>

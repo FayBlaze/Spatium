@@ -14,7 +14,9 @@ use App\Models\Room;
 use App\Services\RoomAvailabilityService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class RoomController extends Controller
@@ -75,13 +77,7 @@ class RoomController extends Controller
     {
         $this->authorize('create', Room::class);
 
-        $data = $request->validated();
-
-        if ($request->hasFile('foto')) {
-            $data['foto'] = $request->file('foto')->store('rooms', 'public');
-        }
-
-        Room::query()->create($data);
+        $this->saveRoom($request, new Room());
 
         return redirect()
             ->route('admin.rooms.index')
@@ -121,20 +117,70 @@ class RoomController extends Controller
             return back()->withInput()->with('error', 'Selesaikan atau batalkan jadwal sebelum mengaktifkan maintenance.');
         }
 
-        if ($request->hasFile('foto')) {
-            if ($room->foto && Storage::disk('public')->exists($room->foto)) {
-                Storage::disk('public')->delete($room->foto);
-            }
-            $data['foto'] = $request->file('foto')->store('rooms', 'public');
-        } else {
-            unset($data['foto']);
-        }
-
-        $room->update($data);
+        $this->saveRoom($request, $room);
 
         return redirect()
             ->route('admin.rooms.index')
             ->with('success', 'Data ruangan berhasil diperbarui.');
+    }
+
+    private function saveRoom(StoreRoomRequest $request, Room $room): void
+    {
+        $data = $request->safe()->except(['foto', 'hapus_foto']);
+        $newPath = null;
+        if ($request->hasFile('foto')) {
+            try {
+                $newPath = $request->file('foto')->store('rooms', 'public');
+            } catch (\Throwable $error) {
+                report($error);
+            }
+            if (!$newPath) {
+                throw ValidationException::withMessages(['foto' => 'Foto gagal disimpan. Silakan coba lagi.']);
+            }
+            $data['foto'] = $newPath;
+        } elseif ($request->boolean('hapus_foto')) {
+            $data['foto'] = null;
+        }
+
+        try {
+            $previous = DB::transaction(function () use ($room, $data) {
+                if ($room->exists) {
+                    $room = Room::query()->lockForUpdate()->findOrFail($room->getKey());
+                    $this->authorize('update', $room);
+                }
+                $previous = $room->foto;
+                $room->fill($data);
+                if (!$room->save()) {
+                    throw new \RuntimeException('Ruangan gagal disimpan.');
+                }
+
+                return $previous;
+            });
+        } catch (\Throwable $error) {
+            if ($newPath) {
+                $this->removePhoto($newPath);
+            }
+            throw $error;
+        }
+
+        if ($previous && array_key_exists('foto', $data) && $previous !== $newPath) {
+            DB::afterCommit(fn () => $this->removePhoto($previous));
+        }
+    }
+
+    private function removePhoto(string $path): void
+    {
+        if (!preg_match('~^rooms/[^/]+$~D', $path)) {
+            return;
+        }
+        try {
+            if (!Room::withTrashed()->where('foto', $path)->exists()
+                && !Storage::disk('public')->delete($path)) {
+                logger()->warning('Foto ruangan gagal dihapus.', ['path' => $path]);
+            }
+        } catch (\Throwable $error) {
+            report($error);
+        }
     }
 
     public function destroy(Room $room): RedirectResponse
