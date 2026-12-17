@@ -110,3 +110,6 @@ body.sidebar-open { overflow: hidden; }
 @media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
     #admin-sidebar { transition: width .18s ease; }
 }
+
+.sp-add.dashboard-add { background: #0f172a; }
+.sp-add.dashboard-add:hover { background: #1e293b; }
