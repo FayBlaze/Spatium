@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="flex flex-wrap items-center justify-between gap-3">
-    <form method="GET" class="flex flex-wrap items-center gap-2">
+    <form method="GET" class="sp-filters">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Kode / patron / keperluan..." class="rounded-lg border-slate-300 text-sm">
         <select name="jenis" class="rounded-lg border-slate-300 text-sm">
             <option value="">Semua Jenis</option>
@@ -22,10 +22,10 @@
             <input type="checkbox" name="show_cancelled" value="1" @checked($showTrashed) class="rounded border-slate-300">
             <span>Tampilkan Dibatalkan</span>
         </label>
-        <button type="submit" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-sm">Filter</button>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-sm"><x-icon name="search" /> Filter</button>
     </form>
 
-    <a href="{{ route('admin.borrowings.create') }}" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800">+ Buat Peminjaman</a>
+    <a href="{{ route('admin.borrowings.create') }}" class="sp-add" aria-label="Buat Peminjaman" title="Buat Peminjaman"><x-icon name="plus" /></a>
 </div>
 
 <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
@@ -65,7 +65,7 @@
                         @endif
                     </td>
                     <td class="px-4 py-3 text-right">
-                        <a href="{{ route('admin.borrowings.show', $borrowing->id) }}" class="text-indigo-600 hover:underline font-medium">Detail</a>
+                        <a href="{{ route('admin.borrowings.show', $borrowing->id) }}" class="text-indigo-600 hover:underline font-medium"><x-icon name="external" /> Detail</a>
                     </td>
                 </tr>
             @empty

@@ -46,7 +46,7 @@
                         <td class="py-2.5 pr-4">{{ $detail->borrowing->patron->nama }}</td>
                         <td class="py-2.5 pr-4">{{ $detail->formattedSchedule() }}</td>
                         <td class="py-2.5">
-                            <a href="{{ route('admin.borrowings.show', $detail->borrowing) }}" class="text-indigo-600 hover:underline font-medium">Tinjau</a>
+                            <a href="{{ route('admin.borrowings.show', $detail->borrowing) }}" class="text-indigo-600 hover:underline font-medium"><x-icon name="external" /> Tinjau</a>
                         </td>
                     </tr>
                 @endforeach
@@ -59,7 +59,7 @@
 <div class="bg-white rounded-xl border border-slate-200 p-6">
     <div class="flex items-center justify-between mb-4">
         <h2 class="text-base font-semibold text-slate-900">Peminjaman Terbaru</h2>
-        <a href="{{ route('admin.borrowings.create') }}" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">+ Buat Peminjaman</a>
+        <a href="{{ route('admin.borrowings.create') }}" class="sp-add" aria-label="Buat Peminjaman" title="Buat Peminjaman"><x-icon name="plus" /></a>
     </div>
     <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
@@ -69,7 +69,7 @@
                     <th class="py-2 pr-4">Jenis</th>
                     <th class="py-2 pr-4">Patron</th>
                     <th class="py-2 pr-4">Ruangan &amp; Jadwal</th>
-                    <th class="py-2">Detail</th>
+                    <th class="py-2"><x-icon name="external" /> Detail</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -84,7 +84,7 @@
                             @endforeach
                         </td>
                         <td class="py-2.5">
-                            <a href="{{ route('admin.borrowings.show', $borrowing) }}" class="text-slate-700 hover:underline font-medium">Detail</a>
+                            <a href="{{ route('admin.borrowings.show', $borrowing) }}" class="text-slate-700 hover:underline font-medium"><x-icon name="external" /> Detail</a>
                         </td>
                     </tr>
                 @empty

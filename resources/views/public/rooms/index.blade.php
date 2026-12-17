@@ -11,7 +11,7 @@
         </div>
     </div>
 
-    <form method="GET" action="{{ route('public.rooms.index') }}" class="bg-white p-4 rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+    <form method="GET" action="{{ route('public.rooms.index') }}" class="bg-white p-4 rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.15fr_1fr_1fr_auto] gap-3">
         <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Gedung</label>
             <select name="buildings_id" class="w-full rounded-lg border-slate-300 text-sm">
@@ -43,7 +43,7 @@
             <input type="time" name="jam_selesai" value="{{ $filters['jam_selesai'] }}" class="w-full rounded-lg border-slate-300 text-sm">
         </div>
         <div class="flex items-end gap-2">
-            <button type="submit" class="flex-1 px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800">Filter</button>
+            <button type="submit" class="flex-1 px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800"><x-icon name="search" /> Filter</button>
             <a href="{{ route('public.rooms.index') }}" class="px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm hover:bg-slate-50">Reset</a>
         </div>
     </form>

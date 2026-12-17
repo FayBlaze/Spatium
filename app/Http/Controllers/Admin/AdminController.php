@@ -48,6 +48,10 @@ class AdminController extends Controller
                 'integer',
                 'exists:buildings,id',
             ],
+        ], [
+            'email.unique' => 'Email ini sudah digunakan oleh akun admin lain.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+            'buildings_id.required' => 'Pilih gedung untuk Admin Gedung.',
         ]);
 
         if ($validated['peran'] === Peran::SUPER->value) {
@@ -83,6 +87,10 @@ class AdminController extends Controller
                 'integer',
                 'exists:buildings,id',
             ],
+        ], [
+            'email.unique' => 'Email ini sudah digunakan oleh akun admin lain.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+            'buildings_id.required' => 'Pilih gedung untuk Admin Gedung.',
         ]);
 
         if ($validated['peran'] === Peran::SUPER->value) {

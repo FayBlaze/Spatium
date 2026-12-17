@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="flex flex-wrap items-center justify-between gap-3">
-    <form method="GET" class="flex flex-wrap gap-2">
+    <form method="GET" class="sp-filters">
         @if(auth('admin')->user()->isSuperAdmin())
             <select name="buildings_id" class="rounded-lg border-slate-300 text-sm">
                 <option value="">Semua Gedung</option>
@@ -26,10 +26,10 @@
                 <option value="{{ $status->value }}" @selected(request('status') === $status->value)>{{ $status->label() }}</option>
             @endforeach
         </select>
-        <button type="submit" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-sm">Filter</button>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-sm"><x-icon name="search" /> Filter</button>
     </form>
 
-    <a href="{{ route('admin.rooms.create') }}" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800">+ Tambah Ruangan</a>
+    <a href="{{ route('admin.rooms.create') }}" class="sp-add" aria-label="Tambah Ruangan" title="Tambah Ruangan"><x-icon name="plus" /></a>
 </div>
 
 <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
@@ -64,11 +64,11 @@
                         <x-availability-badge :status="$availabilityMap[$room->id]" />
                     </td>
                     <td class="px-4 py-3 text-right space-x-2">
-                        <a href="{{ route('admin.rooms.edit', $room) }}" class="text-indigo-600 hover:underline">Edit</a>
+                        <a href="{{ route('admin.rooms.edit', $room) }}" class="text-indigo-600 hover:underline"><x-icon name="edit" /> Edit</a>
                         <form method="POST" action="{{ route('admin.rooms.destroy', $room) }}" class="inline" onsubmit="return confirm('Hapus ruangan ini?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-rose-600 hover:underline">Hapus</button>
+                            <button type="submit" class="text-rose-600 hover:underline"><x-icon name="delete" /> Hapus</button>
                         </form>
                     </td>
                 </tr>

@@ -5,11 +5,11 @@
 
 @section('content')
 <div class="flex flex-wrap items-center justify-between gap-3">
-    <form method="GET" class="flex gap-2">
+    <form method="GET" class="sp-filters">
         <input type="text" name="search" value="{{ $search }}" placeholder="Cari NIM / nama / instansi..." class="rounded-lg border-slate-300 text-sm w-64">
-        <button type="submit" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-sm">Cari</button>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-sm"><x-icon name="search" /> Cari</button>
     </form>
-    <a href="{{ route('admin.patrons.create') }}" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800">+ Daftarkan Patron</a>
+    <a href="{{ route('admin.patrons.create') }}" class="sp-add" aria-label="Daftarkan Patron" title="Daftarkan Patron"><x-icon name="plus" /></a>
 </div>
 
 <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
@@ -33,12 +33,12 @@
                     <td class="px-4 py-3">{{ $patron->no_hp }}</td>
                     <td class="px-4 py-3">{{ $patron->borrowings_count }}</td>
                     <td class="px-4 py-3 text-right space-x-2">
-                        <a href="{{ route('admin.patrons.edit', $patron) }}" class="text-indigo-600 hover:underline">Edit</a>
+                        <a href="{{ route('admin.patrons.edit', $patron) }}" class="text-indigo-600 hover:underline"><x-icon name="edit" /> Edit</a>
                         @if($patron->borrowings_count === 0)
                             <form method="POST" action="{{ route('admin.patrons.destroy', $patron) }}" class="inline" onsubmit="return confirm('Hapus patron ini?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-rose-600 hover:underline">Hapus</button>
+                                <button type="submit" class="text-rose-600 hover:underline"><x-icon name="delete" /> Hapus</button>
                             </form>
                         @endif
                     </td>
