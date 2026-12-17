@@ -45,7 +45,7 @@ class BorrowingDetail extends Model
 
     public function room(): BelongsTo
     {
-        return $this->belongsTo(Room::class, 'rooms_id');
+        return $this->belongsTo(Room::class, 'rooms_id')->withTrashed();
     }
 
     public function scopeActive(Builder $query): Builder
@@ -53,6 +53,31 @@ class BorrowingDetail extends Model
         return $query
             ->whereNull('borrowings_detail.deleted_at')
             ->whereHas('borrowing', fn (Builder $q): Builder => $q->whereNull('borrowings.deleted_at'));
+    }
+
+    // A class ends at its end time. A hall is reserved through its final day.
+    public function scopeUpcoming(Builder $query, ?\Carbon\CarbonInterface $at = null): Builder
+    {
+        $at ??= now();
+        $day = $at->toDateString();
+
+        return $query->active()->where(function (Builder $q) use ($day, $at): void {
+            $q->whereDate('tanggal_selesai', '>=', $day)
+                ->orWhereDate('tanggal', '>', $day)
+                ->orWhere(fn (Builder $sameDay) => $sameDay->whereDate('tanggal', $day)
+                    ->where('jam_selesai', '>', $at->format('H:i:s')));
+        });
+    }
+
+    public function hasEnded(): bool
+    {
+        $now = now();
+        if ($this->tanggal_selesai) {
+            return $this->tanggal_selesai->toDateString() < $now->toDateString();
+        }
+
+        return $this->tanggal->toDateString().' '.substr($this->jam_selesai, 0, 5)
+            <= $now->format('Y-m-d H:i');
     }
 
     public function formattedSchedule(): string

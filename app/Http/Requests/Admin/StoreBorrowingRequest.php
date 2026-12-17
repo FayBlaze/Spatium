@@ -43,19 +43,21 @@ class StoreBorrowingRequest extends FormRequest
             'tanggal_mulai' => [
                 Rule::requiredIf($isAula),
                 'nullable',
-                'date',
+                'date_format:Y-m-d',
+                'after_or_equal:'.today()->toDateString(),
             ],
             'tanggal_selesai' => [
                 Rule::requiredIf($isAula),
                 'nullable',
-                'date',
+                'date_format:Y-m-d',
                 'after_or_equal:tanggal_mulai',
             ],
 
             'tanggal' => [
                 Rule::requiredIf($isKelas),
                 'nullable',
-                'date',
+                'date_format:Y-m-d',
+                'after_or_equal:'.today()->toDateString(),
             ],
             'jam_mulai' => [
                 Rule::requiredIf($isKelas),
@@ -77,6 +79,13 @@ class StoreBorrowingRequest extends FormRequest
             function (Validator $validator): void {
                 if ($validator->errors()->isNotEmpty()) {
                     return;
+                }
+
+                $now = now();
+                if ($this->input('jenis') === JenisRuangan::KELAS->value
+                    && $this->input('tanggal') === $now->toDateString()
+                    && $this->input('jam_mulai') < $now->format('H:i')) {
+                    $validator->errors()->add('jam_mulai', 'Jam mulai kelas sudah lewat.');
                 }
 
                 /** @var Admin $admin */
@@ -110,6 +119,8 @@ class StoreBorrowingRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'tanggal.after_or_equal' => 'Tanggal kelas tidak boleh sebelum hari ini.',
+            'tanggal_mulai.after_or_equal' => 'Tanggal mulai aula tidak boleh sebelum hari ini.',
             'patrons_id.required' => 'Peminjam (patron) wajib dipilih.',
             'rooms_id.required' => 'Ruangan wajib dipilih.',
             'tanggal_selesai.after_or_equal' => 'Tanggal selesai tidak boleh lebih awal dari tanggal mulai.',

@@ -25,20 +25,9 @@ class DashboardController extends Controller
 
         $borrowings = Borrowing::query()->forAdmin($admin);
 
-        $details = BorrowingDetail::query()
-            ->active()
-            ->whereHas('room', fn ($query) => $query->forAdmin($admin));
-
-        $upcomingDetails = (clone $details)
-            ->where(function ($query) {
-                $query
-                    ->whereDate('tanggal_selesai', '>=', today())
-                    ->orWhereDate('tanggal', '>', today())
-                    ->orWhere(function ($query) {
-                        $query->whereDate('tanggal', today())
-                            ->where('jam_selesai', '>', now()->format('H:i:s'));
-                    });
-            });
+        $upcomingDetails = BorrowingDetail::query()
+            ->upcoming()
+            ->whereHas('borrowing', fn ($q) => $q->forAdmin($admin));
 
         $stats = [
             'total_rooms' => (clone $rooms)->count(),

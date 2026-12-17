@@ -49,9 +49,6 @@ class BorrowingPolicy
             return false;
         }
 
-        return $borrowing->details()
-            ->withTrashed()
-            ->whereHas('room', fn ($q) => $q->withTrashed()->where('buildings_id', $admin->buildings_id))
-            ->exists();
+        return Borrowing::withTrashed()->whereKey($borrowing->id)->forAdmin($admin)->exists();
     }
 }

@@ -40,6 +40,10 @@ class BorrowingService
                 ->lockForUpdate()
                 ->firstOrFail();
 
+            $this->assertBuildingAccess($lockedRoom, $admin);
+            if ($lockedRoom->jenis !== $jenis || ($data['jenis'] ?? $jenis->value) !== $jenis->value) {
+                throw new BookingConflictException('Jenis ruangan berubah. Muat ulang formulir.');
+            }
             $this->assertRoomAvailable($lockedRoom, $data);
 
             $borrowing = Borrowing::query()->create([
@@ -75,16 +79,30 @@ class BorrowingService
 
     public function validateDetail(BorrowingDetail $detail): BorrowingDetail
     {
-        $detail->update(['validasi' => true]);
+        return DB::transaction(function () use ($detail): BorrowingDetail {
+            Borrowing::query()->lockForUpdate()->findOrFail($detail->borrowings_id);
+            $current = BorrowingDetail::query()->lockForUpdate()->findOrFail($detail->id);
+            if ($current->validasi) {
+                return $current;
+            }
+            if ($current->hasEnded() || $current->room->trashed() || $current->room->isMaintenance()) {
+                throw new BookingConflictException('Jadwal sudah berakhir atau ruangan tidak tersedia.');
+            }
+            $current->update(['validasi' => true]);
 
-        return $detail->refresh();
+            return $current;
+        });
     }
 
     public function cancel(Borrowing $borrowing): void
     {
         DB::transaction(function () use ($borrowing): void {
-            $borrowing->details()->delete();
-            $borrowing->delete();
+            $current = Borrowing::query()->lockForUpdate()->findOrFail($borrowing->id);
+            if (! $current->canCancel()) {
+                throw new BookingConflictException('Peminjaman tanpa jadwal atau yang sudah berakhir tidak dapat dibatalkan.');
+            }
+            $current->details()->delete();
+            $current->delete();
         });
     }
 

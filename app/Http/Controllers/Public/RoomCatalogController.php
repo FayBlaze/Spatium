@@ -20,6 +20,7 @@ class RoomCatalogController extends Controller
 
     public function index(Request $request): View
     {
+        $this->validateFilters($request);
         $selectedBuilding = $request->integer('buildings_id') ?: null;
         $selectedJenis = $request->string('jenis')->toString() ?: null;
         $selectedDate = $request->string('tanggal')->toString() ?: now()->toDateString();
@@ -65,6 +66,7 @@ class RoomCatalogController extends Controller
 
     public function show(Request $request, Room $room): View
     {
+        $this->validateFilters($request);
         $room->load('building');
 
         $checkDate = $request->string('tanggal')->toString() ?: now()->toDateString();
@@ -87,6 +89,22 @@ class RoomCatalogController extends Controller
             'checkDate' => $checkDate,
             'checkJamMulai' => $checkJamMulai,
             'checkJamSelesai' => $checkJamSelesai,
+        ]);
+    }
+
+    private function validateFilters(Request $request): void
+    {
+        $request->validate([
+            'tanggal' => ['nullable', 'date_format:Y-m-d'],
+            'jam_mulai' => ['nullable', 'required_with:jam_selesai', 'date_format:H:i'],
+            'jam_selesai' => ['nullable', 'required_with:jam_mulai', 'date_format:H:i', 'after:jam_mulai'],
+            'buildings_id' => ['nullable', 'integer', 'exists:buildings,id'],
+            'jenis' => ['nullable', 'string', \Illuminate\Validation\Rule::enum(JenisRuangan::class)],
+        ], [
+            'jam_mulai.required_with' => 'Lengkapi jam mulai dan jam selesai.',
+            'jam_selesai.required_with' => 'Lengkapi jam mulai dan jam selesai.',
+            'jam_selesai.after' => 'Jam selesai harus setelah jam mulai.',
+            'tanggal.date_format' => 'Tanggal tidak valid.',
         ]);
     }
 }

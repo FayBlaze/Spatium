@@ -7,7 +7,7 @@
 <div class="space-y-6 max-w-4xl">
     <div class="flex items-center justify-between">
         <a href="{{ route('admin.borrowings.index') }}" class="text-sm text-slate-600 hover:text-slate-900">&larr; Kembali ke Daftar Peminjaman</a>
-        @if(! $borrowing->trashed())
+        @if($borrowing->canCancel())
             <form method="POST" action="{{ route('admin.borrowings.destroy', $borrowing) }}" onsubmit="return confirm('Batalkan peminjaman ini? Jadwal ruangan akan dilepaskan.')">
                 @csrf
                 @method('DELETE')
@@ -27,6 +27,8 @@
             <div>
                 @if($borrowing->trashed())
                     <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-200 text-slate-700">Dibatalkan ({{ $borrowing->deleted_at->format('d M Y H:i') }})</span>
+                @elseif($borrowing->hasEnded())
+                    <span class="text-xs text-slate-600">{{ $borrowing->hasPendingValidation() ? 'Kedaluwarsa' : 'Selesai' }}</span>
                 @elseif($borrowing->hasPendingValidation())
                     <span class="px-3 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Menunggu Validasi</span>
                 @else
@@ -73,6 +75,8 @@
                     <div class="flex items-center gap-3">
                         @if($detail->trashed())
                             <span class="px-2.5 py-1 rounded-full text-xs bg-slate-200 text-slate-700">Dibatalkan</span>
+                        @elseif($detail->hasEnded())
+                            <span class="text-xs text-slate-600">{{ $detail->validasi ? 'Selesai' : 'Kedaluwarsa' }}</span>
                         @elseif($detail->validasi)
                             <span class="px-2.5 py-1 rounded-full text-xs bg-emerald-100 text-emerald-800 font-medium">Tervalidasi</span>
                         @else

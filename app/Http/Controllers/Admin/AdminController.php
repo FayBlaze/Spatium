@@ -101,6 +101,11 @@ class AdminController extends Controller
             unset($validated['password']);
         }
 
+        if ($request->user('admin')->is($admin) && $validated['peran'] !== Peran::SUPER->value) {
+            return back()->withInput($request->except(['password', 'password_confirmation']))
+                ->withErrors(['peran' => 'Minta Super Admin lain untuk mengubah peran Anda.']);
+        }
+
         $admin->update($validated);
 
         return redirect()
