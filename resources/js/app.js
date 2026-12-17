@@ -45,3 +45,21 @@ if (menu) {
         if (!sidebar.contains(event.target) && !menu.contains(event.target)) setMenu(false);
     });
 }
+
+document.querySelectorAll('[data-password-toggle]').forEach(button => {
+    const field = document.getElementById(button.getAttribute('aria-controls'));
+    if (!field || field.type !== 'password') return;
+
+    function showPassword(visible) {
+        field.type = visible ? 'text' : 'password';
+        const label = visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi';
+        button.setAttribute('aria-label', label);
+        button.title = label;
+        button.querySelector('[data-eye-slash]').setAttribute('visibility', visible ? 'visible' : 'hidden');
+    }
+
+    button.hidden = false;
+    button.addEventListener('click', () => showPassword(field.type === 'password'));
+    field.form?.addEventListener('submit', () => showPassword(false));
+    window.addEventListener('pagehide', () => showPassword(false));
+});

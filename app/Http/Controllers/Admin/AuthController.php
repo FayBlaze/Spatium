@@ -22,13 +22,18 @@ class AuthController extends Controller
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
+        ], [
+            'email.required' => 'Masukkan alamat email.',
+            'email.email' => 'Masukkan alamat email yang valid.',
+            'password.required' => 'Masukkan kata sandi.',
+            'password.string' => 'Kata sandi harus berupa teks.',
         ]);
 
         $remember = $request->boolean('remember');
 
         if (! Auth::guard('admin')->attempt($credentials, $remember)) {
             return back()
-                ->withErrors(['email' => 'Email atau password tidak sesuai.'])
+                ->withErrors(['email' => 'Alamat email atau kata sandi tidak sesuai.'])
                 ->onlyInput('email');
         }
 
