@@ -20,7 +20,7 @@
         <textarea name="alamat" rows="3" class="w-full rounded-lg border-slate-300 text-sm">{{ old('alamat', $building->alamat) }}</textarea>
     </div>
     <div class="flex gap-3 pt-4 border-t border-slate-100">
-        <button type="submit" class="px-5 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium">Perbarui</button>
+        <button type="submit" class="px-5 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium"><x-icon name="check" /> Perbarui</button>
         <a href="{{ route('admin.buildings.index') }}" class="px-5 py-2 rounded-lg border border-slate-300 text-sm">Batal</a>
     </div>
 </form>

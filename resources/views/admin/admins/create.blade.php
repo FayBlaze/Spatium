@@ -17,11 +17,12 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
-            <input type="password" name="password" required class="w-full rounded-lg border-slate-300 text-sm">
+            <input type="password" minlength="8" autocomplete="new-password" name="password" required class="w-full rounded-lg border-slate-300 text-sm">
+            <p class="mt-1 text-xs text-slate-600">Minimal 8 karakter. Ulangi kata sandi yang sama di kolom konfirmasi.</p>
         </div>
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Konfirmasi Password</label>
-            <input type="password" name="password_confirmation" required class="w-full rounded-lg border-slate-300 text-sm">
+            <input type="password" minlength="8" autocomplete="new-password" name="password_confirmation" required class="w-full rounded-lg border-slate-300 text-sm">
         </div>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -44,7 +45,7 @@
         </div>
     </div>
     <div class="flex gap-3 pt-4 border-t border-slate-100">
-        <button type="submit" class="px-5 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium">Simpan</button>
+        <button type="submit" class="px-5 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium"><x-icon name="check" /> Simpan</button>
         <a href="{{ route('admin.admins.index') }}" class="px-5 py-2 rounded-lg border border-slate-300 text-sm">Batal</a>
     </div>
 </form>
@@ -56,7 +57,9 @@
         function toggle() {
             const isBiasa = peran.value === 'biasa';
             wrapper.style.display = isBiasa ? 'block' : 'none';
-            wrapper.querySelector('select').required = isBiasa;
+            const building = wrapper.querySelector('select');
+            building.required = isBiasa;
+            building.disabled = !isBiasa;
         }
         peran.addEventListener('change', toggle);
         toggle();

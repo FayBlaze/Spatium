@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="flex justify-end">
-    <a href="{{ route('admin.admins.create') }}" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800">+ Tambah Admin</a>
+    <a href="{{ route('admin.admins.create') }}" class="sp-add" aria-label="Tambah Admin" title="Tambah Admin"><x-icon name="plus" /></a>
 </div>
 
 <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
@@ -27,12 +27,12 @@
                     <td class="px-4 py-3">{{ $item->peran->label() }}</td>
                     <td class="px-4 py-3">{{ $item->building?->nama ?? 'Semua Gedung' }}</td>
                     <td class="px-4 py-3 text-right space-x-2">
-                        <a href="{{ route('admin.admins.edit', $item) }}" class="text-indigo-600 hover:underline">Edit</a>
+                        <a href="{{ route('admin.admins.edit', $item) }}" class="text-indigo-600 hover:underline"><x-icon name="edit" /> Edit</a>
                         @if(auth('admin')->id() !== $item->id)
                             <form method="POST" action="{{ route('admin.admins.destroy', $item) }}" class="inline" onsubmit="return confirm('Hapus akun admin ini?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-rose-600 hover:underline">Hapus</button>
+                                <button type="submit" class="text-rose-600 hover:underline"><x-icon name="delete" /> Hapus</button>
                             </form>
                         @endif
                     </td>

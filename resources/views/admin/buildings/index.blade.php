@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="flex justify-end">
-    <a href="{{ route('admin.buildings.create') }}" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800">+ Tambah Gedung</a>
+    <a href="{{ route('admin.buildings.create') }}" class="sp-add" aria-label="Tambah Gedung" title="Tambah Gedung"><x-icon name="plus" /></a>
 </div>
 
 <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
@@ -29,11 +29,11 @@
                     <td class="px-4 py-3">{{ $building->rooms_count }}</td>
                     <td class="px-4 py-3">{{ $building->admins_count }}</td>
                     <td class="px-4 py-3 text-right space-x-2">
-                        <a href="{{ route('admin.buildings.edit', $building) }}" class="text-indigo-600 hover:underline">Edit</a>
+                        <a href="{{ route('admin.buildings.edit', $building) }}" class="text-indigo-600 hover:underline"><x-icon name="edit" /> Edit</a>
                         <form method="POST" action="{{ route('admin.buildings.destroy', $building) }}" class="inline" onsubmit="return confirm('Hapus gedung ini?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-rose-600 hover:underline">Hapus</button>
+                            <button type="submit" class="text-rose-600 hover:underline"><x-icon name="delete" /> Hapus</button>
                         </form>
                     </td>
                 </tr>

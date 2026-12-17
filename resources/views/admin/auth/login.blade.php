@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Admin - BRMS</title>
+    <title>Login Admin - Spatium</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-xl border border-slate-200 shadow-sm p-8 space-y-6">
         <div>
-            <h1 class="text-xl font-bold text-slate-900">Login Admin BRMS</h1>
+            <h1 class="text-xl font-bold text-slate-900">Login Admin Spatium</h1>
             <p class="text-sm text-slate-500 mt-1">Masuk menggunakan akun admin untuk mengelola peminjaman ruangan.</p>
         </div>
 
