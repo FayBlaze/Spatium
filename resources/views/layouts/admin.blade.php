@@ -11,10 +11,17 @@
     <div class="min-h-screen flex">
         <aside id="admin-sidebar" aria-label="Navigasi admin" class="bg-slate-900 text-slate-200 flex-shrink-0 flex-col">
             <div class="h-16 shrink-0 px-4 flex items-center justify-between border-b border-slate-800">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 font-bold text-white tracking-tight">
+                <div class="sidebar-brand flex items-center gap-3 font-bold text-white tracking-tight">
                     <span aria-hidden="true" class="grid size-8 place-items-center rounded-lg bg-white text-sm text-slate-900">S</span>
                     <span class="sidebar-label">Spatium Admin</span>
-                </a>
+                </div>
+                <button type="button" id="sidebar-compact" class="hidden md:grid size-11 shrink-0 place-items-center rounded-lg hover:bg-slate-800 text-white"
+                        aria-label="Perkecil sidebar" aria-expanded="true" aria-controls="admin-sidebar">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 6l-6 6 6 6"/>
+                    </svg>
+                    <span><x-icon name="menu" /></span>
+                </button>
                 <button type="button" id="sidebar-close" class="md:hidden size-10 text-2xl" aria-label="Tutup menu">&times;</button>
             </div>
             <nav aria-label="Menu utama" class="flex-1 p-4 space-y-1 text-sm">
@@ -59,7 +66,7 @@
         <div id="sidebar-tip" hidden aria-hidden="true" class="fixed z-50 rounded-lg bg-slate-900 px-3 py-2 text-sm text-white shadow-lg"></div>
         <div id="admin-content" class="flex-1 flex flex-col min-w-0">
             <header class="h-16 bg-white border-b border-slate-200 px-3 sm:px-6 gap-2 flex items-center justify-between">
-                <button type="button" id="sidebar-toggle" class="grid size-11 shrink-0 place-items-center rounded-lg hover:bg-slate-100" aria-label="Menu admin" aria-expanded="false" aria-controls="admin-sidebar"><x-icon name="menu" /></button>
+                <button type="button" id="sidebar-toggle" class="grid md:hidden size-11 shrink-0 place-items-center rounded-lg hover:bg-slate-100" aria-label="Menu admin" aria-expanded="false" aria-controls="admin-sidebar"><x-icon name="menu" /></button>
                 <h1 class="flex-1 text-base sm:text-lg font-semibold text-slate-900">@yield('header', 'Dashboard')</h1>
                 <div class="flex items-center gap-3 text-sm">
                     <a href="{{ route('public.rooms.index') }}" target="_blank" class="text-slate-600 hover:text-slate-900" aria-label="Lihat Katalog Publik"><x-icon name="external" /><span class="hidden sm:inline">Lihat Katalog Publik</span></a>
