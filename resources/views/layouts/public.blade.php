@@ -14,7 +14,7 @@
                 <span>Spatium</span>
             </a>
             <nav class="flex items-center gap-4 text-sm">
-                <a href="{{ route('public.rooms.index') }}" class="text-slate-600 hover:text-slate-900 font-medium">Katalog</a>
+                <a href="{{ asset('storage/Template-Peminjaman.pdf') }}" download class="text-slate-600 hover:text-slate-900 font-medium">Download Template Peminjaman</a>
             </nav>
         </div>
     </header>
