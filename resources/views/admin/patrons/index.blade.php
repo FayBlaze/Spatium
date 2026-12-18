@@ -17,7 +17,7 @@
     <table aria-label="Daftar peminjam" class="sp-list min-w-full text-sm">
         <thead class="bg-slate-50 border-b border-slate-200 text-left text-xs text-slate-600">
             <tr>
-                <th scope="col" class="px-4 py-3">NIM / UID</th>
+                <th scope="col" class="px-4 py-3">NIM</th>
                 <th scope="col" class="px-4 py-3">Nama</th>
                 <th scope="col" class="px-4 py-3">Instansi</th>
                 <th scope="col" class="px-4 py-3">No. HP</th>
